@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spare. A spare key Q-day can&#8217;t break.</title>
+<meta name="description" content="Make a quantum-safe spare key for your Solana wallet. Your browser makes it, your wallet signs for it, and the link goes on Solana with a date.">
+<meta property="og:title" content="Spare. A spare key Q-day can&#8217;t break.">
+<meta property="og:description" content="Make a quantum-safe spare key for your Solana wallet. Your browser makes it, your wallet signs for it, and the link goes on Solana with a date.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1 class="sr">Give your wallet a spare key.</h1>
+    <div class="left">
+      <p class="big" aria-hidden="true">Give your<br>wallet</p>
+      <a class="px main" href="/make"><span>Make a spare key</span></a>
+      <button class="px line" type="button" id="ca" hidden><span><b>CA</b> <i></i> <em>Copy</em></span></button>
+    </div>
+    <div class="stage"><canvas id="key" role="img" aria-label="A toy key made of coloured blocks"></canvas></div>
+    <div class="right">
+      <p class="big" aria-hidden="true">a <i>spare</i><br>key.</p>
+      <p class="sub">A spare key Q-day can&#8217;t break.</p>
+      <p class="body">Your browser makes the key. Your wallet signs for it. The link goes on Solana with a date. Solana can&#8217;t restore wallets with spare keys yet, so this gets yours ready early.</p>
+    </div>
+  </section>
+  <section class="parts" aria-label="The five parts of a spare">
+    <a href="/docs#key"><img src="/parts/0.webp" alt="" width="176" height="124"><b>Key</b><span>ML-DSA from crypto&#8209;notes</span></a><a href="/docs#seal"><img src="/parts/1.webp" alt="" width="176" height="124"><b>Seal</b><span>Your wallet&#8217;s signature</span></a><a href="/docs#anchor"><img src="/parts/2.webp" alt="" width="176" height="124"><b>Anchor</b><span>On-chain memo</span></a><a href="/docs#backup"><img src="/parts/3.webp" alt="" width="176" height="124"><b>Backup</b><span>Encrypted file</span></a><a href="/docs#registry"><img src="/parts/4.webp" alt="" width="176" height="124"><b>Registry</b><span>Open list</span></a>
+  </section>
+  <section class="band">
+    <h2>What you can do with your spare</h2>
+    <div class="rows">
+      <a href="/make"><h3>Make it in your browser</h3><p>The key is made on your own computer. We never see it, store it or send it.</p></a>
+      <a href="/docs#seal"><h3>Tie it to your wallet</h3><p>Your wallet signs for the spare, and the spare signs back. Each one vouches for the other.</p></a>
+      <a href="/docs#anchor"><h3>Put a date on it</h3><p>A memo on Solana shows that the link existed before Q-day. Nobody can backdate one later.</p></a>
+      <a href="/docs#solana"><h3>Get ready for recovery keys</h3><p>Solana aims to accept quantum-safe recovery keys by 31 March 2027. ML-DSA-44, the type we make, is on its list. You will still need to register there.</p></a>
+      <a href="/check"><h3>Check any wallet</h3><p>Paste an address and see if it has a spare. The answer comes from Solana.</p></a>
+      <a href="/badge"><h3>Show it on your coin&#8217;s site</h3><p>Register your dev wallet and get a live &#8220;Spare-ready&#8221; badge.</p></a>
+    </div>
+  </section>
+  <section class="band">
+    <div class="split-head"><h2>Three ways to keep the key</h2><p>A spare is only as good as the place you keep it. The backup is locked with your password, whichever way you choose.</p></div>
+    <div class="cards">
+      <article><canvas id="paper" role="img" aria-label="A printed sheet made of blocks"></canvas><h3>Paper</h3><p>Print the locked backup as a code you can scan or type. Keep it where you keep your passport.</p><a class="more" href="/make">Make and print</a></article>
+      <article><canvas id="vault" role="img" aria-label="A small safe made of blocks"></canvas><h3>Vault</h3><p>Save the locked file in your password manager and on a USB stick. Two places beat one.</p><a class="more" href="/make">Make and save</a></article>
+      <article><canvas id="split" role="img" aria-label="A key in three pieces"></canvas><h3>Split</h3><p>Share the key between three friends, so that any two can use it. We are building this next.</p><a class="more" href="/docs#next">How it will work</a></article>
+    </div>
+  </section>
+  <section class="band">
+    <h2>What a spare does today</h2>
+    <div class="truth">
+      <div><h3>It does</h3><ul><li>Give you a key made with ML-DSA, a signature standard built to resist quantum computers.</li><li>Prove, with a date on Solana, that you linked it to your wallet.</li><li>Let anyone check that link without asking us.</li></ul></div>
+      <div><h3>It doesn&#8217;t yet</h3><ul><li>Protect the money in your wallet. Your normal key still controls it.</li><li>Restore a wallet. Solana has no way to do that with a spare key today.</li><li>Sign you up for Solana&#8217;s own recovery keys. That will be a separate step.</li></ul></div>
+    </div>
+  </section>
+  <section class="band list">
+    <div><h2 id="count">The registry</h2><p>Every spare is a memo on Solana. The list has no owner, so it stays even if this site goes away.</p><p><a class="more" href="/registry">Open the registry</a></p></div>
+    <ul id="latest"></ul>
+  </section>
+  <section class="band end"><h2>Cut your spare before you need it.</h2><a class="px main" href="/make"><span>Make a spare key</span></a></section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/home.ts"></script>
+</body>
+</html>

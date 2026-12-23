@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a wallet. Spare</title>
+<meta name="description" content="Paste any Solana wallet and see if it has a spare key.">
+<meta property="og:title" content="Check a wallet. Spare">
+<meta property="og:description" content="Paste any Solana wallet and see if it has a spare key.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="page">
+    <h1>Does this wallet have a <i>spare?</i></h1>
+    <form id="ask" class="ask"><label class="sr" for="wallet">Wallet address</label><input id="wallet" name="wallet" placeholder="Paste a Solana address" autocomplete="off" spellcheck="false" required><button class="px" type="submit"><span>Check</span></button></form>
+    <div id="answer" aria-live="polite"></div>
+    <div class="test"><div><h2>Test your own files</h2><p>Open a backup file or a printed code to be sure it still works, or a proof to check both signatures. Everything stays on your computer.</p></div>
+    <div><label class="drop">Choose a Spare file<input id="file" type="file" accept=".json,application/json"></label><label class="or">Or paste a backup code<input id="pasted" placeholder="spare1…" autocomplete="off" spellcheck="false"></label><form id="open" hidden><label>Backup password<input type="password" autocomplete="off" required></label><button class="px" type="submit"><span>Test the backup</span></button></form><p id="told" role="status"></p></div></div>
+  </section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/check.ts"></script>
+</body>
+</html>

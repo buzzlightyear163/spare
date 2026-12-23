@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spare-ready badge. Spare</title>
+<meta name="description" content="Show on your coin&#8217;s site that the dev wallet has a spare key.">
+<meta property="og:title" content="Spare-ready badge. Spare">
+<meta property="og:description" content="Show on your coin&#8217;s site that the dev wallet has a spare key.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="page">
+    <h1>Show that your dev wallet has a <i>spare</i></h1>
+    <p class="lead">Paste a pump.fun coin. We look up its creator wallet and give you a badge that reads Solana each time it loads.</p>
+    <form id="ask" class="ask"><label class="sr" for="mint">Coin address</label><input id="mint" placeholder="Paste a pump.fun coin address" autocomplete="off" spellcheck="false" required><button class="px" type="submit"><span>Find the dev</span></button></form>
+    <p><button class="link" type="button" id="mine"><span>Connect dev wallet</span></button> if you launched somewhere else.</p>
+    <div id="answer" aria-live="polite"></div>
+    <div class="test"><div><h2>What the badge says</h2></div><div><p>It says one thing: this wallet registered a spare key. It says nothing about the coin, the team or the price, so don&#8217;t read it as a safety rating.</p></div></div>
+  </section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/badge.ts"></script>
+</body>
+</html>

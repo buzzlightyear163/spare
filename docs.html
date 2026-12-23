@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs. Spare</title>
+<meta name="description" content="What a spare key is, what we store, and what it does not protect today.">
+<meta property="og:title" content="Docs. Spare">
+<meta property="og:description" content="What a spare key is, what we store, and what it does not protect today.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="page docs">
+    <h1>How Spare works</h1>
+    <p class="lead">Plain answers, including what a spare can&#8217;t do.</p>
+<section id="today"><h2>What is not protected today</h2><div><p>Your money. The normal key in your wallet still controls everything in it. If someone gets your seed phrase, a spare won&#8217;t stop them.</p><p>Solana can&#8217;t restore a wallet with a spare key yet. A spare is preparation: a key, a link and a date.</p></div></section>
+<section id="qday"><h2>What Q-day is</h2><div><p>The day a quantum computer becomes strong enough to work out a wallet&#8217;s private key from its public address. No known machine can do that today, and nobody knows the date.</p></div></section>
+<section id="key"><h2>Key</h2><div><p>ML-DSA is a way to sign things that is built to resist quantum computers. The US standards body NIST published it in 2024 as FIPS 204. We use the size called ML-DSA-44.</p><p>Your browser makes the key from 32 random bytes. It exists only in that tab, and we wipe it once it has signed.</p></div></section>
+<section id="seal"><h2>Seal</h2><div><p>Your wallet signs a short message that names the spare key. The spare key then signs the same message and your wallet&#8217;s signature. Neither side can be added without the other.</p></div></section>
+<section id="anchor"><h2>Anchor</h2><div><p>Your wallet sends one small transaction: 0 SOL to itself, with a memo. The memo holds the fingerprint of the spare key and a hash of its signature. You pay Solana&#8217;s network fee and nothing to us.</p><p>The date matters. After Q-day a thief could sign with a broken wallet key, but could not make a memo with an older date.</p></div></section>
+<section id="backup"><h2>Backup</h2><div><p>The backup is locked with your password, using PBKDF2 (600,000 rounds) and AES-256. You need both the file and the password. If you lose either one, the spare is gone and you have to make a new one.</p><p>You can <a href="/check">test a backup</a> whenever you like.</p></div></section>
+<section id="registry"><h2>Registry</h2><div><p>The list is just the memos on Solana, so there is no database. We count a wallet only if that wallet signed the transaction itself.</p></div></section>
+<section id="stored"><h2>What we store</h2><div><p>No keys, no passwords and no files. Your browser remembers which wallet app you used last, and that stays with you. Our server reads Solana for you, so it sees which addresses are looked up.</p><p>On-chain, everyone can see your wallet address, the fingerprint and the date.</p></div></section>
+<section id="solana"><h2>What Solana plans</h2><div><p>Solana&#8217;s developers <a href="https://unchainedcrypto.com/solana-puts-a-date-on-quantum-defense-aiming-for-recovery-keys-on-mainnet-by-march-2027/" target="_blank" rel="noopener">aim for 31 March 2027</a> as the date when holders can register quantum-safe backup keys on mainnet. ML-DSA-44 is one of three key types in the plan.</p><p>That is a target and it can move. Solana&#8217;s registry will be its own, and nothing says it will read ours, so expect to register your key there yourself.</p></div></section>
+<section id="code"><h2>The code we use</h2><div><p>The ML-DSA code comes from <a href="https://github.com/anthropics/crypto-notes" target="_blank" rel="noopener">crypto-notes</a>, an open repo released on 22 December 2026 under MIT and CC0. We use <a href="https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000001-threshold-ml-dsa/code/common/mldsa" target="_blank" rel="noopener">its Rust source</a> unchanged, compiled to WebAssembly.</p><p>We run it against 68 published test cases and compare it with a second, independent library. The page refuses to run a file with any other checksum than this one:</p><p class="mono">7cbc893f4785a252002f0e05d8d40ec2c7dfbba245d94e996b577ebb69df61b8</p></div></section>
+<section id="limits"><h2>Limits</h2><div><p>Nobody outside the project has audited Spare. The proofs in crypto-notes don&#8217;t cover our WebAssembly build, and its authors share the notes as they are, with no warranty.</p><p>A browser full of bad extensions can spy on any page, this one too. Use a clean browser profile for a wallet that matters.</p></div></section>
+<section id="next"><h2>What comes next</h2><div><p>Split: the spare key shared between three friends, where any two can use it. The crypto-notes repo has designs for shared ML-DSA keys, and we will build on those.</p><p>After that, a Q-day check for a whole wallet and a list of coins whose dev has a spare.</p></div></section>
+  </section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/docs.ts"></script>
+</body>
+</html>

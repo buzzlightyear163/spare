@@ -1,0 +1,12 @@
+# Manifest trimmed for this project (dev-dependencies and benches removed). src/ is unchanged from crypto-notes.
+[package]
+name = "mldsa"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+ct.workspace = true
+zeroize.workspace = true

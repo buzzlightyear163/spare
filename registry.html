@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The registry. Spare</title>
+<meta name="description" content="Every Solana wallet with a spare key, read straight from Solana.">
+<meta property="og:title" content="The registry. Spare">
+<meta property="og:description" content="Every Solana wallet with a spare key, read straight from Solana.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="page">
+    <h1 class="count"><span id="total">…</span> <span id="noun">wallets have a spare</span></h1>
+    <p class="lead">Read straight from Solana. Anyone can rebuild this list without us, and nobody can add a wallet that isn&#8217;t theirs.</p>
+    <p id="note" class="lead" role="status"></p>
+    <div class="scroll"><table id="table" hidden><thead><tr><th>Wallet</th><th>Spare key</th><th>Registered</th><th>Proof</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p><a class="px main" href="/make"><span>Add your wallet</span></a></p>
+  </section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/registry.ts"></script>
+</body>
+</html>

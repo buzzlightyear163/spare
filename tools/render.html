@@ -1,0 +1,11 @@
+<!DOCTYPE html><body style="margin:0"><script type="module">
+import * as T from 'three'; import { makeRenderer, Toy, keyModel, PARTS } from '/src/voxel.ts';
+const { r, env } = makeRenderer(), toy = new Toy(keyModel(), env);
+window.part = i => { const w = 528, h = 372, cam = new T.PerspectiveCamera(20, w / h, 1, 600), [x, y, z, s] = [[0, 14, 0, 26], [0, 2, 0, 12.5], [0, -9.5, 0, 17], [6.5, -9, 0, 9], [7.5, -16.5, 0, 10.5]][i];
+  r.setPixelRatio(1); r.setSize(w, h); toy.shadow.visible = false; toy.start = PARTS.map((_, k) => k === i ? -99 : 1e9); toy.place(99); toy.turn.rotation.y = -0.55;
+  toy.model.voxels.forEach((v, k) => { if (v.part !== i) toy.mesh.setMatrixAt(k, new T.Matrix4().makeScale(0, 0, 0)); });
+  const tilt = toy.turn.children[0]; tilt.rotation.z = i === 2 ? Math.PI / 2 - .12 : 0; toy.scene.updateMatrixWorld(true);
+  const at = tilt.localToWorld(new T.Vector3(x, y, z)); cam.position.copy(at).add(new T.Vector3(0, s * 1.1, s * 3)); cam.lookAt(at); r.render(toy.scene, cam); return r.domElement.toDataURL('image/png'); };
+window.whole = (w, h, bg, opt = {}) => { const cam = new T.PerspectiveCamera(22, w / h, 1, 600); r.setPixelRatio(1); r.setSize(w, h); toy.start = PARTS.map(() => opt.at ?? -99); toy.place(opt.t ?? 99); const tilt = toy.turn.children[0]; tilt.rotation.z = opt.tilt ?? -.2; toy.turn.rotation.y = opt.yaw ?? -.5; toy.shadow.visible = !!opt.shadow; toy.scene.background = bg ? new T.Color(bg) : null; toy.model.height = opt.height ?? 60; toy.aim(cam, w / h); r.render(toy.scene, cam); return r.domElement.toDataURL('image/png'); };
+window.ready = 1;
+</script></body>

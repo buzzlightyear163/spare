@@ -1,0 +1,1 @@
+export const WASM_SHA256 = '7cbc893f4785a252002f0e05d8d40ec2c7dfbba245d94e996b577ebb69df61b8';

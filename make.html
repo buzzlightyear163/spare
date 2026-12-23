@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a spare key. Spare</title>
+<meta name="description" content="Make a quantum-safe spare key for your Solana wallet in five short steps.">
+<meta property="og:title" content="Make a spare key. Spare">
+<meta property="og:description" content="Make a quantum-safe spare key for your Solana wallet in five short steps.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Spare, home"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a>
+  <nav aria-label="Main"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a></nav>
+  <button class="px small" type="button" id="connect"><span>Connect</span></button>
+</header>
+<main id="main">
+  <section class="make">
+    <div class="work">
+      <h1>Make a <i>spare</i> key</h1>
+      <p class="lead">Five short steps. The only cost is Solana&#8217;s network fee, usually a fraction of a cent. We never ask for your seed phrase.</p>
+      <ol class="steps">
+      <li class="step" data-state="later"><div class="head"><img src="/parts/4.webp" alt="" width="88" height="62"><div><h2>Connect your wallet</h2><p>Pick the wallet that needs a spare. <span id="who"></span></p></div></div><div class="in"><button class="px" type="button" id="b-connect"><span>Connect wallet</span></button></div><p class="note" role="status"></p></li>
+      <li class="step" data-state="later"><div class="head"><img src="/parts/0.webp" alt="" width="88" height="62"><div><h2>Make the key</h2><p>Your browser makes it from fresh randomness. It stays in this tab.</p></div></div><div class="in"><button class="px" type="button" id="b-key"><span>Make my key</span></button></div><p class="note" role="status"></p></li>
+      <li class="step" data-state="later"><div class="head"><img src="/parts/3.webp" alt="" width="88" height="62"><div><h2>Save the backup</h2><p>Choose a password. It locks the file, and nobody can reset it.</p></div></div><div class="in"><form id="lock"><label>Password<input id="pw" type="password" autocomplete="new-password" minlength="12" required></label><label>Same password again<input id="pw2" type="password" autocomplete="new-password" required></label><div class="act"><button class="px" type="submit" id="b-lock"><span>Lock the backup</span></button><button class="link" type="button" id="suggest">Suggest a password</button></div></form>
+        <div id="kept" hidden><p class="mono" id="code"></p><div class="act"><button class="px" type="button" id="b-save"><span>Download file</span></button><button class="px line" type="button" id="b-print"><span>Print</span></button><button class="px line" type="button" id="b-copy"><span>Copy code</span></button></div><label class="tick"><input type="checkbox" id="sure"> The backup and the password are both somewhere safe.</label><button class="px" type="button" id="b-kept"><span>Continue</span></button></div></div><p class="note" role="status"></p></li>
+      <li class="step" data-state="later"><div class="head"><img src="/parts/1.webp" alt="" width="88" height="62"><div><h2>Seal it</h2><p>Your wallet signs a message for the spare key. The spare key signs back. No money moves.</p></div></div><div class="in"><button class="px" type="button" id="b-seal"><span>Sign the message</span></button></div><p class="note" role="status"></p></li>
+      <li class="step" data-state="later"><div class="head"><img src="/parts/2.webp" alt="" width="88" height="62"><div><h2>Anchor it on Solana</h2><p>A memo with the key&#8217;s fingerprint goes on-chain, and your wallet joins the registry. The wallet address becomes public there.</p></div></div><div class="in"><button class="px" type="button" id="b-anchor"><span>Put it on Solana</span></button></div><p class="note" role="status"></p></li>
+      </ol>
+      <section id="finish" hidden><h2 tabindex="-1">Your wallet has a spare.</h2><p>Keep the backup and the password safe. The proof file is public and lets anyone check both signatures.</p><div class="act"><button class="px" type="button" id="f-proof"><span>Download proof</span></button><a class="px line" id="f-check" href="/check"><span>See it on Spare</span></a><a class="px line" id="f-post" href="#" target="_blank" rel="noopener"><span>Post it on X</span></a></div><p><button class="link" type="button" id="f-backup">Download the backup again</button> <a class="link" id="f-tx" href="#" target="_blank" rel="noopener">See the transaction</a></p><p class="small">A spare doesn&#8217;t protect your funds today. It gets your wallet ready.</p></section>
+      <p id="stay" hidden></p>
+    </div>
+    <aside><div class="stage"><canvas id="key" role="img" aria-label="A white key that gets its colours as you finish each step"></canvas></div><p class="tag">Fingerprint <span id="print">appears in step two</span></p></aside>
+  </section>
+  <section id="sheet" aria-hidden="true"><h1>Spare key backup</h1><p>This code is locked with a password. Never write the password on this sheet.</p><img id="paper-qr" alt=""><h2>Backup code</h2><p class="mono" id="paper-code"></p><h2>Wallet</h2><p class="mono" id="paper-wallet"></p><h2>Fingerprint of the spare key (ML-DSA-44)</h2><p class="mono" id="paper-print"></p></section>
+</main>
+<footer>
+  <div class="foot"><a class="brand" href="/"><svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0b0d" d="M4 0h5v1h1v1h1v4h-1v1h-1v1h-1v1h2v1h-2v1h3v2H5V8H4V7H3V6H2V2h1V1h1z"/><path fill="#ffa800" d="M5 3h3v2H5z"/></svg>Spare</a><p>Independent project. Built on open-source code from the crypto-notes repo (MIT/CC0). Not affiliated with Anthropic.</p>
+  <div class="links"><a href="/make">Make</a><a href="/registry">Registry</a><a href="/check">Check</a><a href="/badge">Badge</a><a href="/docs">Docs</a><span id="x-link"></span></div></div>
+  <p id="foot-ca"></p>
+</footer>
+<script type="module" src="/src/pages/make.ts"></script>
+</body>
+</html>

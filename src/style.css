@@ -14,7 +14,7 @@ clip-path:polygon(calc(2*var(--s)) 0,calc(100% - 2*var(--s)) 0,calc(100% - 2*var
 .px>span{display:block;position:relative}.px:hover{background:#2b2b31}
 .px.small{--s:3px;padding:11px 20px;font-size:16px}
 .px.main{padding:21px 34px;font-size:20px}
-.px.line{color:var(--ink);padding:14px 22px;font-size:16px}
+.px.line{white-space:nowrap;max-width:none;color:var(--ink);padding:14px 22px;font-size:16px}
 .px.line::before{content:"";position:absolute;inset:1.5px;background:#fff;clip-path:inherit}
 .px.line:hover::before{background:#f6f6f8}
 .px.line i{font-style:normal;margin:0 10px}.px.line em{font-style:normal;color:var(--grey)}
